@@ -24,10 +24,9 @@ The class for this storage is `com.dataiku.wt1.storage.FSStorageProcessor`
 
 | Parameter name | Description |
 |------|------|
-| rootDir | Absolute path to the folder where the logs must be stored. |
-| newFileTriggerSize | (Optional) Size in bytes, which, when reached by the log data (before compression) triggers the creation of a new file. Default: 1 MB |
-| newFileTriggerInterval | (Optional) Interval in seconds, which, when elapsed, triggers the creation of a new file on the next event received. If this parameter is zero, interval-based file creation is disabled.
-Default: 0 |
+| `rootDir` | Absolute path to the folder where the logs must be stored. |
+| `newFileTriggerSize` | (Optional) Size in bytes, which, when reached by the log data (before compression) triggers the creation of a new file. Default: 1 MB |
+| `newFileTriggerInterval` | (Optional) Interval in seconds, which, when elapsed, triggers the creation of a new file on the next event received. If this parameter is zero, interval-based file creation is disabled. Default: 0 |
 
 ## Sample configuration
 ```
