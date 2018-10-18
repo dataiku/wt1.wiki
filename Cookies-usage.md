@@ -58,11 +58,10 @@ optoutCallbackUrl = http://www.mysite.com/optout/callback
 ```
 
 then a user accessing the `/public/cookie/optout` WT1 URL will be handled as follows:
-
-any existing third-party tracking cookie is cleared,
-the opt-out cookie is set,
-the user is redirected to the `/public/cookie/status` WT1 URL,
-the user is redirected to `http://mysite.com/optout/callback?status=optedout`.
+* any existing third-party tracking cookie is cleared,
+* the opt-out cookie is set,
+* the user is redirected to the `/public/cookie/status` WT1 URL,
+* the user is redirected to `http://mysite.com/optout/callback?status=optedout`.
 
 In addition to the above mechanism, the WT1 tracker honors the proposed HTTP "do not track" ("DNT") header : a user browser sending this header will not be assigned a third-party tracking ID, and any existing third-party tracking cookie will be cleared. This behavior can be overridden by setting the ignoreDNT configuration directive to true, in which case DNT HTTP headers are ignored.
 
