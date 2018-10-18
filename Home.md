@@ -4,9 +4,9 @@ It provides easy to use APIs to collect the data and store the collected data.
 
 ## Getting started
 - [[Features and benefits]]
+- [[Concepts]]
 
-## Concepts
-- [[Administration]]
+## Administration
 - [[Administrator's guide]]
 
 ## Development
