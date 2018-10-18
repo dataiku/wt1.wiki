@@ -24,55 +24,55 @@ The following columns are always generated, in the order given:
 
 <tbody>
 <tr>
-<td><pre>server_ts</pre></td>
+<td>`server_ts`</td>
 <td>Timestamp (server-side) of the received events.</td>
 <td>Format is `yyyy/mm/``dd-HH:mm:ss.SSS`[](http://dd-HHmmss.SSS)</td>
 </tr>
 
 <tr>
-<td><pre>client_ts</pre></td>
+<td>`client_ts`</td>
 <td>Timestamp (client-side)</td>
 <td>Timestamp sent by the API client.</td>
 </tr>
 
 <tr>
-<td><pre>client_addr</pre></td>
+<td>`client_addr`</td>
 <td>Address of the client (IPv4 or IPv6)</td>
 <td>Determined by looking in order at the `X-Forwarded-For` header, the `X-Real-IP` header, or the HTTP client IP address on the network connection.</td>
 </tr>
 
 <tr>
-<td><pre>visitor_id</pre></td>
+<td>`visitor_id`</td>
 <td>Visitor identifier</td>
 <td>Value provided in the client request, or a unique id prefixed with 'Z' if none.</td>
 </tr>
 
 <tr>
-<td><pre>session_id</pre></td>
+<td>`session_id`</td>
 <td>Session identifier</td>
-<td><span>Value provided in the client request, or a unique id prefixed with 'Z' if none.</td>
+<td>Value provided in the client request, or a unique id prefixed with 'Z' if none.</td>
 </tr>
 
 <tr>
-<td><pre>location</pre></td>
+<td>`location`</td>
 <td>URL of the page on which the event was recorded</td>
 <td>`Referer` header for pixel request, or `page` field for the JSON API.</td>
 </tr>
 
 <tr>
-<td><pre>referer</pre></td>
+<td>`referer`</td>
 <td>URL of the referer of the page on which the event was recorded</td>
-<td>Might not be available <span>if the JSON API was used</td>
+<td>Might not be available if the JSON API was used</td>
 </tr>
 
 <tr>
-<td><pre>user-agent</pre></td>
+<td>`user-agent`</td>
 <td>User-Agent string of the event's browser</td>
 <td>Might not be available if the JSON API was used</td>
 </tr>
 
 <tr>
-<td><pre>type</pre></td>
+<td>`type`</td>
 <td>"Type" of the event:
 *   "page", if the "trackPage" method was used
 *   "event", if the "trackEvent" method was used
@@ -81,7 +81,7 @@ The following columns are always generated, in the order given:
 </tr>
 
 <tr>
-<td><pre>visitor_params</pre></td>
+<td>`visitor_params`</td>
 <td>Visitor-scope custom variables, if any.  
 See [Custom variables](/display/WT1/Custom+variables) for details.
 </td>
@@ -92,7 +92,7 @@ Custom variables are written in UTF-8 encoded, URL-escaped, query string form. E
 </tr>
 
 <tr>
-<td><pre>session_params</pre></td>
+<td>`session_params`</td>
 
 <td>Session-scope custom variables, if any.  
 See [Custom variables](/display/WT1/Custom+variables) for more details.</td>
@@ -102,7 +102,7 @@ See [Custom variables](/display/WT1/Custom+variables) for more details.</td>
 </tr>
 
 <tr>
-<td><pre>event_params</pre></td>
+<td>`event_params`</td>
 <td>Event-scope custom variables, if any.  
 See [Custom variables](/display/WT1/Custom+variables) for more details.
 </td>
@@ -111,38 +111,38 @@ See [Custom variables](/display/WT1/Custom+variables) for more details.
 </tr>
 
 <tr>
-<td><pre>br_width</pre></td>
+<td>`br_width`</td>
 <td>Width of the user's browser window</td>
-<td><span>Might not be available if the JSON API was used</td>
+<td>Might not be available if the JSON API was used</td>
 </tr>
 
 <tr>
-<td><pre>br_height</pre></td>
+<td>`br_height`</td>
 <td>Height of the user's browser window</td>
-<td><span>Might not be available if the JSON API was used</td>
+<td>Might not be available if the JSON API was used</td>
 </tr>
 
 <tr>
-<td><pre>sc_width</pre></td>
+<td>`sc_width`</td>
 <td>Width of the user's screen</td>
-<td><span>Might not be available if the JSON API was used</td>
+<td>Might not be available if the JSON API was used</td>
 </tr>
 
 <tr>
 
-<td><pre>sc_height</pre></td>
+<td>`sc_height`</td>
 <td>Height of the user's screen</td>
-<td><span>Might not be available if the JSON API was used</td>
+<td>Might not be available if the JSON API was used</td>
 </tr>
 
 <tr>
-<td><pre>br_lang</pre></td>
+<td>`br_lang`</td>
 <td>Language of the user's browser</td>
-<td><span>Might not be available if the JSON API was used</td>
+<td>Might not be available if the JSON API was used</td>
 </tr>
 
 <tr>
-<td><pre>tz_off</pre></td>
+<td>`tz_off`</td>
 <td>TImezone offset of the user's browser, in minutes to UTC.
 
 For example, in Paris (UTC+0100), tz_off value is -60</td>
@@ -151,6 +151,7 @@ For example, in Paris (UTC+0100), tz_off value is -60</td>
 
 </tbody>
 </table>
+
 
 ##### Optional columns
 
