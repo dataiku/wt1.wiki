@@ -61,8 +61,7 @@ The class for this storage is `com.dataiku.wt1.storage.GCSGAEStorageProcessor``
 | Parameter name | Description |
 |-----|-----|
 | bucketName | The GCS bucket name where the logs must be stored. |
-| newFileTriggerInterval | (Optional) Interval in seconds, which, when elapsed, triggers the creation of a new file on the next event received. If this parameter is zero, interval-based file creation is disabled.
-Default: 0 |
+| newFileTriggerInterval | (Optional) Interval in seconds, which, when elapsed, triggers the creation of a new file on the next event received. If this parameter is zero, interval-based file creation is disabled. Default: 0 |
 | newFileTriggerSize | (Optional) Size in bytes, which, when reached by the log data (before compression) triggers the creation of a new file. Default: 1 MB |
 
 ## Sample configuration
