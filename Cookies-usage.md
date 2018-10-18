@@ -72,7 +72,7 @@ When third-party cookie tracking is enabled, the WT1 backend maintains a global 
 
 The WT1 backend exposes an API to retrieve this id in Javascript code if required by the application.
 
-This API is available at address ROOT_URL/public/globalId . It should be called with the name of a Javascript function as single argument fun. It returns a Javascript snippet calling this function with this session's global visitor id as a single string argument.
+This API is available at address `ROOT_URL/public/globalId`. It should be called with the name of a Javascript function as single argument fun. It returns a Javascript snippet calling this function with this session's global visitor id as a single string argument.
 
 Example: a GET request on URL `http://tracker.mycompany.com/public/globalId?fun=setGlobalId` returns
 ```
