@@ -72,7 +72,33 @@ As you have accessed directly the tracking GIF, the stored data is incomplete
 ### Send a sample tracking event using the JS client
 
 Create an HTML file like:
-TODO
+```
+<html>
+  <head>
+    <script type="text/javascript">
+      var _wt1Q = _wt1Q || [];
+ 
+      (function() {
+        var script = document.createElement('script');
+        script.src = "URL_OF_THE_SNIPPET";
+        script.type = 'text/javascript';
+        script.async = "true";
+        var script0 = document.getElementsByTagName("script")[0];
+        script0.parentNode.insertBefore(script, script0);
+      })();
+     
+       _wt1Q.push(["setVisitorParam", "userName", "testUser"]);
+      _wt1Q.push(["trackPage", { "pageInternalName" : "testPage"}]);
+    </script>
+  </head>
+  <body>
+    <input type="submit" id="s1" />
+    <script>
+        document.getElementById("s1").onclick = function() { _wt1Q.push(["trackEvent", {"pressedButton": "s1"}])};
+    </script>
+  </body>
+</html>
+```
 
 * Browse to the page
 * Browse to the live view console (`URL_OF_THE_WEBAPP/internal/live.html)`
