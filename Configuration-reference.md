@@ -19,3 +19,23 @@ The following configuration parameters are available in all deployment modes.
 | `inlinedSessionParams` | | Optional comma-separated list of session parameters. See WT1 [[Analyst's Guide]]. When present, these parameters will be extracted from tracking requests and appended to the generated log file as supplementary columns, in order. |
 | `inlinedEventParams` | | Optional comma-separated list of events parameters. See WT1 [[Analyst's Guide]]. When present, these parameters will be extracted from tracking requests and appended to the generated log file as supplementary columns, in order. |
 
+## Storage engine configuration parameters
+One storage engine MUST be configured with the `storage.class` parameter.
+
+Storage engine configuration parameters have a name prefixed with `storage.params`. They are specific to each storage engine.
+
+Reference configuration information for provided storage engines can be found on the Storage engines page.
+
+## Event handler configuration parameters
+Additional event handlers can be instantiated with the `handler.ID.class` parameter, where string ID is the identifier of the handler to create.
+
+Event handler configuration parameters for handler ID have a name prefixed with `handler.ID.params`. They are specific to each event handler.
+
+Reference configuration information for provided event handlers can be found on the Event handlers page.
+
+| Parameter name | Description |
+|----|----|
+| `handler.ID.class` | Java class to use for event handler ID. Mandatory for each handler to instantiate. |
+| `handler.ID.params.PARAMETER_NAME` | Event handler-specific configuration parameter for event handler ID. |
+
+
