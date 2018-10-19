@@ -51,7 +51,7 @@ The files have a naming schema like `BUCKET/YYYY/MM/DD/HH/MM-SS-BACKEND_ID.log.g
 
 The GCS-for-GAE processor does not require any authentication. This task is performed by the GAE infrastructure, which automatically authentifies to GCS.
 
-Please read the Google documentation for configuring your GAE project to identify to GCS : [https://developers.google.com/appengine/docs/java/googlestorage/overview#Prerequisites] (Steps 2 to 5)
+Please read the Google documentation for configuring your GAE project to identify to GCS: [Google Storage Prerequisites](https://developers.google.com/appengine/docs/java/googlestorage/overview#Prerequisites) (Steps 2 to 5)
 
 ## Configuration
 
@@ -88,7 +88,7 @@ The storage engine uses the regular AWS Access Key / Secret Key pair. Your acces
 
 We strongly recommend that you create a dedicated IAM role, with only write access on the S3 bucket that you select for the tracking logs.
 
-For more information, please see the AWS IAM documentation: [http://aws.amazon.com/iam/]
+For more information, please see the [AWS IAM documentation](http://aws.amazon.com/iam/).
 
 ### Configuration
 
@@ -119,7 +119,7 @@ storage.params.newFileTriggerInterval=86400
 
 With this storage engine, tracker events are directly delivered to a Flume-NG agent, using an embedded Flume RPC client.
 
-See [http://flume.apache.org] for information about setting up Flume. Apache Flume version 1.4 and above is supported.
+See [Flume documentation](http://flume.apache.org) for information about setting up Flume. Apache Flume version 1.4 and above is supported.
 
 The backend server buffers events in memory until a configurable maximum number of events is reached, or a configurable time interval has elapsed. The buffered events are then sent to the Flume agent in a single transaction.
 
@@ -141,10 +141,8 @@ The class for this storage is `com.dataiku.wt1.storage.FlumeSourceProcessor`
 
 | Parameter name | Description |
 |----|----|
-| `flume.FLUME_PARAMETER` | A configuration parameter to be passed to the embedded Flume RPC client.
-See [http://flume.apache.org/FlumeDeveloperGuide.html#rpc-clients-avro-and-thrift](Flume Developer Guide) for reference on the configuration parameters supported by the Flume RPC client. At least the flume.hosts and flume.hosts.HOSTID parameters should be given to specify the host and port of the Flume agent to which events should be sent. See below or the config-flume.properties file for examples. |
-| `maxBufferSize` | (Optional) Maximum number of events which will be buffered in memory in the backend server. When this limit is reached, buffered events will be sent to the Flume agent. If this operation fails (because the Flume agent cannot be reached, for example), further events received on this web tracker will be discarded.
-Default: 1000. Note that buffered events are normally flushed when their number exceeds the batch-size configuration parameter of the embedded Flume RPC client (typical default value: 100). |
+| `flume.FLUME_PARAMETER` | A configuration parameter to be passed to the embedded Flume RPC client. See [Flume Developer Guide](http://flume.apache.org/FlumeDeveloperGuide.html#rpc-clients-avro-and-thrift) for reference on the configuration parameters supported by the Flume RPC client. At least the flume.hosts and flume.hosts.HOSTID parameters should be given to specify the host and port of the Flume agent to which events should be sent. See below or the config-flume.properties file for examples. |
+| `maxBufferSize` | (Optional) Maximum number of events which will be buffered in memory in the backend server. When this limit is reached, buffered events will be sent to the Flume agent. If this operation fails (because the Flume agent cannot be reached, for example), further events received on this web tracker will be discarded. Default: 1000. Note that buffered events are normally flushed when their number exceeds the batch-size configuration parameter of the embedded Flume RPC client (typical default value: 100). |
 | `flushInterval` | (Optional) Interval in seconds, which, when elapsed, triggers a flush of the buffered events on the next event received. If this parameter is zero, interval-based events flush is disabled. Default: 0 |
 | `reconnectDelay` | (Optional) Minimum delay in seconds before which reconnection to the Flume agent is attempted after an event delivery error has occurred. Default: 60 |
 | `timestampHeader` | (Optional) When set to true, Flume events are tagged with a timestamp header recording the time at which the event was received on the backend server. This timestamp may then be used by downstream Flume agents and sinks to properly process and store the event. Default: `false` |
