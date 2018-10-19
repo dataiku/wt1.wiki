@@ -6,7 +6,7 @@ The web application exposes the following HTTP entry points:
 |----|----|----|
 | `/public/p.gif` | Javascript GIF tracking backend | Must be exposed to the public |
 | `/public/events` | JSON API endpoint | Should only be exposed if you intend to use the JSON API. (either for a custom application, or for an iOS application) |
-| `/public/globalId` | Global Id API endpoint	Should be publicly exposed if your application requires this function. |
+| `/public/globalId` | Global Id API endpoint | Should be publicly exposed if your application requires this function. |
 | `/public/cookie/*` | Opt-out API endpoint	| Should be publicly exposed if your application requires this function. Valid only if third-party cookie tracking is enabled. |
 | `/isAlive` | Health checking API | Should be accessible to your load-balancer and supervision platform. This API may be exposed to the public as it does not disclose any sensitive information. |
 | `/internal/live` | Live data API JSON backend	| Read-only access to the tracker's status and last requests. Should only be accessible via internal / private networks. Sensitive personal information can be exposed through this URL. |
