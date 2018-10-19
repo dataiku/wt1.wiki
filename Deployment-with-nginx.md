@@ -1,0 +1,3 @@
+It is strongly recommended to deploy WT1 behind a reverse-proxy server. Deploying behind a reverse-proxy brings the following advantages:
+* Only the minimal set of URIs required for the tracker functionality is exposed to the public. See [[Security considerations]]
+* The reverse proxy will offload the management of client connections from the servlet container, and only keep a reduced number of persistent connections to the servlet container.
