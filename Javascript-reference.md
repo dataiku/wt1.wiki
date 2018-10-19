@@ -1,7 +1,7 @@
 This page details all functions of the _wt1Q Javascript API
-* [trackPage](#trackPage)
-* [trackEvent](#trackEvent)
-* [setVisitorParam](#setVisitorParam)
+* [trackPage](#trackpage)
+* [trackEvent](#trackevent)
+* [setVisitorParam](#setvisitorparam)
 * delVisitorParam
 * clearVisitorParams
 * setSessionParam
