@@ -27,6 +27,7 @@ Storage engine configuration parameters have a name prefixed with `storage.param
 Reference configuration information for provided storage engines can be found on the Storage engines page.
 
 | Parameter name | Description |
+|----|----|
 | `storage.class` | Java class to use for the storage engine. Mandatory. |
 | `storage.params.PARAMETER_NAME` | Storage engine-specific configuration parameter. |
 
