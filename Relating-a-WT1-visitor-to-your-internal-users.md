@@ -50,7 +50,7 @@ _wt1Q.push(["trackPage"]);
 ```
 
 **Login page**
-```html
+```
 <script type="javascript">
 var _wt1Q = _wt1Q || [];
 (function() {
