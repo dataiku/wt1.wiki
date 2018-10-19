@@ -26,6 +26,10 @@ Storage engine configuration parameters have a name prefixed with `storage.param
 
 Reference configuration information for provided storage engines can be found on the Storage engines page.
 
+| Parameter name | Description |
+| `storage.class` | Java class to use for the storage engine. Mandatory. |
+| `storage.params.PARAMETER_NAME` | Storage engine-specific configuration parameter. |
+
 ## Event handler configuration parameters
 Additional event handlers can be instantiated with the `handler.ID.class` parameter, where string ID is the identifier of the handler to create.
 
@@ -38,4 +42,23 @@ Reference configuration information for provided event handlers can be found on 
 | `handler.ID.class` | Java class to use for event handler ID. Mandatory for each handler to instantiate. |
 | `handler.ID.params.PARAMETER_NAME` | Event handler-specific configuration parameter for event handler ID. |
 
+## Logging Configuration
 
+The logging behavior or the WT1 backend can be configured using the `WEB-INF/classes/log4j.properties` log4j configuration file. See [log4j documentation](http://logging.apache.org/log4j/1.2/) for details.
+
+For example, when run under Tomcat 7, the following log4j configuration sends wt1 warning and error messages to the Tomcat console, and stores other informational messages in a dedicated set of daily rotating log files in the Tomcat log directory:
+```
+log4j.rootLogger = INFO, CONSOLE, LOGFILE
+ 
+log4j.appender.CONSOLE=org.apache.log4j.ConsoleAppender
+log4j.appender.CONSOLE.layout=org.apache.log4j.PatternLayout
+log4j.appender.CONSOLE.layout.ConversionPattern=[%d{yyyy/MM/dd-HH:mm:ss.SSS}] [%p] [%t] [%c]\t%x %m%n
+log4j.appender.CONSOLE.Threshold=WARN
+ 
+log4j.appender.LOGFILE=org.apache.log4j.DailyRollingFileAppender
+log4j.appender.LOGFILE.File=${catalina.base}/logs/wt1_log
+log4j.appender.LOGFILE.Encoding=UTF-8
+log4j.appender.LOGFILE.DatePattern='.'yyyy-MM-dd'.log'
+log4j.appender.LOGFILE.layout=org.apache.log4j.PatternLayout
+log4j.appender.LOGFILE.layout.ConversionPattern=[%d{yyyy/MM/dd-HH:mm:ss.SSS}] [%p] [%t] [%c]\t%x %m%n
+```
