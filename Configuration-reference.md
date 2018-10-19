@@ -5,3 +5,16 @@ The WT1 package contains two example configuration files named `config-sample.pr
 ## Global configuration parameters
 
 The following configuration parameters are available in all deployment modes.
+
+| Parameter name | Default value | Description |
+| `maxQueueSize` | 5000 | Size of the internal event queue. When this queue fills up because the storage handler of a custom handler cannot keep up, incoming events are dropped. |
+| `sessionExpiration` | 1800 | Duration of a visitor session, in seconds. |
+| `thirdPartyCookies` | false | Enable third-party cookie tracking. See Cookies usage. When enabled, a global visitor id will be maintained for each tracked visitor and appended to the generated log file as a supplementary column. |
+| `optoutCallbackUrl` | | Callback URL for the IAB-compliant opt-out functionality. See Cookies usage. Valid only when third-party cookie tracking is enabled. |
+|  `p3pHeader` | | Optional P3P header to be sent along with cookie-setting HTTP responses. See Cookies usage. Valid only when third-party cookie tracking is enabled. |
+| `ignoreDNT` | false | Ignore DNT (Do Not Track) HTTP headers. See Cookies usage. Valid only when third-party cookie tracking is enabled. |
+| `maintenanceFile` | | When present, name of a file watched by the health-checking servlet. See Monitoring and operations. |
+| `inlinedVisitorParams` | | Optional comma-separated list of visitor parameters. See WT1 Analyst's Guide. When present, these parameters will be extracted from tracking requests and appended to the generated log file as supplementary columns, in order. |
+| `inlinedSessionParams` | | Optional comma-separated list of session parameters. See WT1 Analyst's Guide. When present, these parameters will be extracted from tracking requests and appended to the generated log file as supplementary columns, in order. |
+| `inlinedEventParams` | | Optional comma-separated list of events parameters. See WT1 Analyst's Guide. When present, these parameters will be extracted from tracking requests and appended to the generated log file as supplementary columns, in order. |
+
