@@ -7,6 +7,7 @@ The WT1 package contains two example configuration files named `config-sample.pr
 The following configuration parameters are available in all deployment modes.
 
 | Parameter name | Default value | Description |
+|----|----|----|
 | `maxQueueSize` | 5000 | Size of the internal event queue. When this queue fills up because the storage handler of a custom handler cannot keep up, incoming events are dropped. |
 | `sessionExpiration` | 1800 | Duration of a visitor session, in seconds. |
 | `thirdPartyCookies` | false | Enable third-party cookie tracking. See Cookies usage. When enabled, a global visitor id will be maintained for each tracked visitor and appended to the generated log file as a supplementary column. |
