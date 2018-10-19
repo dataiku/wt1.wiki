@@ -3,8 +3,6 @@ For tracking from custom applications, you can use the raw JSON API of WT1.
 The API is available on the `/public/events` mount point. It accepts JSON POST requests.
 
 The JSON message must following the following structure:
-
-**JSON message**
 ```
 {
    "visitorId" : "Visitor id (arbitrary string)",
