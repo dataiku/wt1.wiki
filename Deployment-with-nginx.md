@@ -18,7 +18,7 @@ yum install nginx
 ```
 
 ## Install WT1
-You can simply follow the instructions in the [Installing as a standalone Web application](Install). 
+You can simply follow the instructions in the [Installing as a standalone Web application](Installation). 
 
 ## Configure nginx
 Find the `server` block of your nginx configuration. In Debian and Ubuntu, it's located in `/etc/nginx/sites-available/default` or another virtual host.
