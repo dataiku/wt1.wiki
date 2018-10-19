@@ -5,7 +5,7 @@ The API is available on the `/public/events` mount point. It accepts JSON POST r
 The JSON message must following the following structure:
 
 **JSON message**
-```json
+```
 {
    "visitorId" : "Visitor id (arbitrary string)",
    "sessionId" : "Session id (arbitrary string)",
